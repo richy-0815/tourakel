@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6">
+  <node id="1" lat="51.04" lon="10.0" version="1"><tag k="leisure" v="sauna"/><tag k="name" v="Stadtsauna"/><tag k="opening_hours" v="Mo-Su 10:00-22:00"/></node>
+  <node id="2" lat="51.2" lon="10.0" version="1"><tag k="leisure" v="sauna"/><tag k="name" v="Zu weit weg"/></node>
+  <node id="3" lat="51.001" lon="10.05" version="1"><tag k="shop" v="supermarket"/><tag k="name" v="Lidl"/></node>
+  <node id="4" lat="51.001" lon="10.06" version="1"><tag k="leisure" v="sauna"/></node>
+  <node id="5" lat="51.0105" lon="10.1035" version="1"><tag k="tourism" v="caravan_site"/><tag k="name" v="Stellplatz Testtherme"/></node>
+  <node id="10" lat="51.01" lon="10.1" version="1"/>
+  <node id="11" lat="51.01" lon="10.102" version="1"/>
+  <node id="12" lat="51.011" lon="10.102" version="1"/>
+  <node id="13" lat="51.011" lon="10.1" version="1"/>
+  <way id="100" version="1"><nd ref="10"/><nd ref="11"/><nd ref="12"/><nd ref="13"/><nd ref="10"/><tag k="leisure" v="water_park"/><tag k="name" v="Testtherme"/></way>
+</osm>

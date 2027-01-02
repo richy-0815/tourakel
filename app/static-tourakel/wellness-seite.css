@@ -1,0 +1,19 @@
+/* Wellness-Karte (/wellness, #158) – Farben aus tourakel.css, Filter-Chips wie im Reiter „Wellness“ (.campf) */
+.rel-wrap:has(.wk-map) { max-width: 1180px; }
+.wk-filter { margin: 0 0 10px; }
+.wk-q { display: grid; gap: 4px; font-size: .86rem; color: var(--muted); }
+.wk-q input { font: inherit; font-size: 1rem; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; min-width: 0; width: 100%; box-sizing: border-box; }
+.wk-filter.campf .chipf { padding: 6px 12px; }
+.wk-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; border: 1px solid #fff; }
+.wk-map { height: min(60vh, 560px); border-radius: 16px; margin: 0 0 14px; z-index: 0; background: var(--card); }
+.wk-list { list-style: none; margin: 0; padding: 0; }
+.wk-list li + li { border-top: 1px solid var(--line); }
+.wk-list button { display: grid; gap: 2px; width: 100%; text-align: left; font: inherit; color: var(--ink); background: none; border: 0; padding: 10px 4px; cursor: pointer; }
+.wk-list button:hover { background: var(--soft); }
+.wk-list small { color: var(--muted); }
+/* leaflet.css lädt auf Unterseiten nach tourakel.css: Popup-Farben hier noch einmal, sonst im Dunkeln dunkel auf dunkel */
+.wk-map .leaflet-popup-content-wrapper, .wk-map .leaflet-popup-tip { background: var(--card); color: var(--ink); }
+.wk-map .leaflet-popup-content { font: inherit; font-size: .88rem; margin: 10px 12px; }
+.wk-map .leaflet-popup-content a:not(.dc-btn) { color: var(--accent); }
+.wk-map .leaflet-popup-content a.dc-btn { color: var(--ink); }
+.wk-map .leaflet-popup-content a.dc-btn.primary { color: var(--accent-ink); }

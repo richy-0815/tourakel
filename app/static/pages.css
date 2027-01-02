@@ -1,0 +1,317 @@
+/* Unterseiten (Aenderungen, Funktionen) – Farben kommen aus style.css bzw. tourakel.css */
+.rel-wrap { flex: 1; width: 100%; max-width: 820px; margin: 0 auto; padding: 4px 16px 32px; }
+.rel-intro { color: var(--muted); margin: 0 0 18px; }
+.rel-intro a { font-weight: 600; }
+.rel { margin: 0 0 14px; }
+.rel header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 4px; }
+.rel .ver { font-weight: 700; font-size: 1.05rem; }
+.rel .when { color: var(--muted); font-size: .88rem; }
+.rel h2 { font-size: 1.12rem; margin: 2px 0 8px; }
+.rel ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; line-height: 1.45; }
+.tag { flex: none; font-size: .7rem; font-weight: 700; border-radius: 6px; padding: 1px 6px; background: var(--chip); color: var(--muted); }
+.t-neu { background: color-mix(in srgb, var(--s3) 22%, transparent); color: var(--ink); }
+.t-besser { background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--ink); }
+.t-fix { background: color-mix(in srgb, var(--s1) 26%, transparent); color: var(--ink); }
+.t-app { background: transparent; border: 1px solid var(--line); }
+.top a.home { color: inherit; text-decoration: none; }
+
+.rel-wrap:has(.feat-grid) { max-width: 1180px; }
+.feat-grid { columns: 2 440px; column-gap: 14px; }
+.feat-sec { break-inside: avoid; margin: 0 0 14px; }
+.feat-sec h2 { font-size: 1.08rem; margin: 0 0 10px; }
+.feat-sec ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.feat-sec li { line-height: 1.45; padding-left: 14px; position: relative; }
+.feat-sec li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.feat-sec li span { color: var(--muted); }
+.feat-sec.planned { border: 1px dashed var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--card)); column-span: all; }
+.feat-sec.planned ul { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 7px 22px; }
+
+/* Technikseite */
+.tech { display: grid; gap: 14px; }
+.tech h2 { font-size: 1.08rem; margin: 0 0 10px; }
+.tech p { margin: 0 0 8px; line-height: 1.5; }
+.tech .small { color: var(--muted); font-size: .86rem; }
+.tech .tw { overflow-x: auto; }
+.tech table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+.tech th, .tech td { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tech th { color: var(--muted); font-weight: 600; font-size: .8rem; }
+.tech .kv { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; line-height: 1.45; }
+.tech .kv b { display: inline-block; min-width: 110px; }
+.tech .steps { margin: 0 0 8px; padding-left: 20px; display: grid; gap: 6px; line-height: 1.45; }
+.tech code { font-size: .85em; background: var(--chip); padding: 1px 5px; border-radius: 5px; }
+.tech .flow { width: 100%; height: auto; max-height: 190px; display: block; margin: 4px 0 10px; }
+.tech .flow rect { fill: var(--chip); stroke: var(--line); }
+.tech .flow .hl rect { stroke: var(--accent); stroke-width: 2; }
+.tech .flow text { fill: var(--ink); font: 600 14px system-ui, sans-serif; text-anchor: middle; }
+.tech .flow text.s { fill: var(--muted); font-weight: 400; font-size: 11.5px; }
+.tech .flow .ar path { stroke: var(--accent); stroke-width: 2; fill: none; marker-end: none; }
+.tech .next { border: 1px dashed var(--accent); }
+.rel-wrap:has(.tech) { max-width: 1060px; }
+.tech table { table-layout: fixed; min-width: 640px; }
+.tech th:nth-child(1) { width: 9%; } .tech th:nth-child(2) { width: 37%; } .tech th:nth-child(3) { width: 19%; }
+.tech a.dl { display: inline-block; background: var(--accent); color: var(--accent-ink); font-weight: 700; padding: 10px 18px; border-radius: 12px; text-decoration: none; margin: 4px 0; }
+.tech h2 .badge { font-size: .7rem; vertical-align: middle; }
+/* Technikseite: Tabelle darf umbrechen (globale Regel th/td nowrap gilt der Vergleichstabelle) */
+.tech th, .tech td { white-space: normal; overflow-wrap: anywhere; text-align: left; }
+/* Live-Werte: kleiner pulsierender Punkt + Sternchen */
+.live { font-weight: 600; color: var(--accent); }
+.live sup { font-size: .65em; margin-left: 1px; }
+.live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #40c057; margin-right: 6px;
+  box-shadow: 0 0 0 0 rgba(64,192,87,.7); animation: livepuls 1.8s infinite; vertical-align: middle; }
+@keyframes livepuls { 70% { box-shadow: 0 0 0 7px rgba(64,192,87,0); } 100% { box-shadow: 0 0 0 0 rgba(64,192,87,0); } }
+.live-note { color: var(--muted); font-size: .84rem; margin: 6px 4px 0; }
+@media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
+
+/* Technikseite 1.6.4: Zahlen-Kacheln, aufklappbare Bloecke, Kipppunkt */
+.tk-facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.tk-facts li { background: linear-gradient(150deg, color-mix(in srgb, var(--accent) 16%, var(--card)), var(--card) 70%); border: 1px solid var(--line);
+  border-radius: 16px; padding: 16px; color: var(--muted); font-size: .88rem; box-shadow: var(--shadow); }
+.tk-facts span[aria-hidden] { display: block; font-size: 1.5rem; }
+.tk-facts b { display: block; color: var(--ink); font-size: 1.55rem; line-height: 1.25; }
+.tk-facts .live { font-weight: inherit; }
+.tk-fold summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.tk-fold summary::-webkit-details-marker { display: none; }
+.tk-fold summary h2 { margin: 0; }
+.tk-fold summary::after { content: "⌄"; color: var(--accent); font-size: 1.6rem; font-weight: 700; line-height: 1; transition: transform .2s; }
+.tk-fold details[open] > summary { margin-bottom: 12px; }
+.tk-fold details[open] > summary::after { transform: rotate(180deg); }
+.tech .flow .lauf path { stroke-dasharray: 5 6; animation: tk-lauf .9s linear infinite; }
+@keyframes tk-lauf { to { stroke-dashoffset: -11; } }
+.kipp { --stufe: var(--s3); border-color: color-mix(in srgb, var(--stufe) 55%, var(--line)); transition: border-color .3s; }
+.kipp[data-stufe="eng"] { --stufe: var(--s1); }
+.kipp[data-stufe="cloud"] { --stufe: var(--s0); }
+.kp-label { display: block; margin-top: 12px; }
+.kp-n { font-size: 2rem; font-variant-numeric: tabular-nums; margin-right: 4px; }
+.kp-slider { position: relative; padding: 2px 0 42px; }
+.kp-slider input { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 28px; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; }
+.kp-slider input::-webkit-slider-runnable-track { height: 10px; border-radius: 99px;
+  background: linear-gradient(90deg, var(--s3) calc(var(--k) * 55%), var(--s1) calc(var(--k) * 88%), var(--s0) calc(var(--k) * 100%)); }
+.kp-slider input::-moz-range-track { height: 10px; border-radius: 99px;
+  background: linear-gradient(90deg, var(--s3) calc(var(--k) * 55%), var(--s1) calc(var(--k) * 88%), var(--s0) calc(var(--k) * 100%)); }
+.kp-slider input::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -8px; border-radius: 50%; background: var(--card); border: 5px solid var(--stufe); box-shadow: var(--shadow); }
+.kp-slider input::-moz-range-thumb { box-sizing: border-box; width: 26px; height: 26px; border-radius: 50%; background: var(--card); border: 5px solid var(--stufe); }
+.kp-slider input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 99px; }
+.kp-mark { position: absolute; top: 30px; left: calc(13px + var(--p) * (100% - 26px)); font-size: .78rem; color: var(--muted); padding-top: 9px; white-space: nowrap; transform: translateX(-50%); }
+.kp-mark::before { content: ""; position: absolute; top: 0; left: 50%; width: 2px; height: 9px; background: currentColor; }
+.kp-heute { --p: var(--h); transform: translateX(-1px); }
+.kp-heute::before { left: 0; }
+.kp-heute { padding-top: 22px; }
+.kp-heute::before { height: 22px; }
+.kp-kipp { --p: var(--k); color: var(--ink); font-weight: 700; }
+.kp-last { display: flex; align-items: center; gap: 12px; }
+.kp-bar { flex: 1; height: 16px; border-radius: 99px; background: var(--chip); overflow: hidden; }
+.kp-fill { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--stufe); transition: width .25s, background .3s; }
+.kp-pct { min-width: 4ch; text-align: right; font-variant-numeric: tabular-nums; }
+.tech .kp-text { margin: 12px 0; font-weight: 600; }
+.kp-orte { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center; margin-bottom: 14px; }
+.kp-ort { display: grid; justify-items: center; align-self: stretch; align-content: start; text-align: center; padding: 14px 10px; border: 2px solid var(--line); border-radius: 16px; transition: border-color .3s, background .3s; }
+.kp-ico { font-size: 2.4rem; line-height: 1.2; opacity: .45; filter: grayscale(1); transition: transform .35s, opacity .3s; }   /* inaktiv: nur das Bild blass, Text bleibt lesbar */
+.kp-eur { font-size: 1.35rem; font-weight: 700; }
+.kp-ort small { color: var(--muted); }
+.kp-pfeil { font-size: 1.6rem; color: var(--muted); }
+.kipp:not([data-stufe="cloud"]) .kp-home, .kipp[data-stufe="cloud"] .kp-cloud { border-color: var(--stufe); background: color-mix(in srgb, var(--stufe) 10%, transparent); }
+.kipp:not([data-stufe="cloud"]) .kp-home .kp-ico, .kipp[data-stufe="cloud"] .kp-cloud .kp-ico { opacity: 1; filter: none; transform: scale(1.18); }
+@media (max-width: 640px) {
+  .tk-facts { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tk-facts b { font-size: 1.25rem; }
+  .kp-orte { gap: 6px; }
+  .tech .kp-text { min-height: 4.5em; }   /* Text wechselt beim Schieben, nichts soll springen */
+  .tech .tk-tab { min-width: 0; }
+  .tech .tk-tab th:nth-child(1) { width: 32%; } .tech .tk-tab th:nth-child(2) { width: auto; }
+  .tech .flow { min-width: 600px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tech .flow .lauf path { animation: none; }
+  .kipp, .kipp *, .tk-fold summary::after { transition: none; }
+}
+
+/* Anmelden / Abmelden */
+.logout-btn { text-decoration: none; }
+.logout-btn + .theme-toggle { margin-left: 0; }
+/* fester Platz oben statt mittig: Hinweise (abgemeldet / falsches Passwort) verschieben die Karte nicht */
+body.login-body { min-height: 100vh; display: grid; place-items: start center; padding: max(16px, 14vh) 16px 16px; }
+.lg-card { width: 100%; max-width: 400px; padding: 26px 24px; }
+.lg-brand { display: flex; gap: 12px; align-items: center; margin-bottom: 18px; }
+.lg-brand h1 { font-size: 1.25rem; margin: 0; }
+.lg-form { display: grid; gap: 14px; }
+.lg-form label { display: grid; gap: 5px; font-size: .9rem; color: var(--muted); }
+.lg-form input[name] { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.lg-form input[name]:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+.lg-form .lg-chk { display: flex; gap: 8px; align-items: center; color: var(--ink); }
+.lg-form button.primary { padding: 11px; font-size: 1rem; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 10px; font-weight: 700; cursor: pointer; }
+.lg-err { background: color-mix(in srgb, var(--err) 18%, transparent); color: var(--ink); border-radius: 10px; padding: 10px 12px; margin: 0 0 14px; }
+.lg-ok { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--ink); border-radius: 10px; padding: 10px 12px; margin: 0 0 14px; }
+.lg-foot { color: var(--muted); font-size: .82rem; text-align: center; margin: 16px 0 0; }
+.lg-foot + .lg-foot { margin-top: 6px; }
+.lg-info-lead { margin: 0 0 12px; line-height: 1.45; }
+/* Datenschutz/Impressum: breite Karte, Links unter jeder Anmelde-Karte, Hinweis im Antrag */
+.lg-card.lg-wide { max-width: 720px; }
+.legal h2 { font-size: 1.15rem; margin: 4px 0 6px; }
+.legal h3 { font-size: .98rem; margin: 18px 0 6px; }
+.legal p, .legal li { font-size: .92rem; line-height: 1.5; }
+.legal ul { padding-left: 1.2em; margin: 6px 0; }
+.legal-stand { color: var(--muted); font-size: .82rem; margin-top: 0; }
+.lg-legal { color: var(--muted); font-size: .78rem; text-align: center; margin: 14px 0 0; }
+.lg-legal a { color: var(--muted); }
+.lg-hint { color: var(--muted); font-size: .8rem; line-height: 1.4; margin: 0; }
+.lg-info { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 9px; font-size: .92rem; line-height: 1.4; }
+/* Auge am Passwortfeld (pwtoggle.js) */
+.pw-wrap { position: relative; display: grid; }
+.pw-wrap input { padding-right: 46px !important; }
+.pw-eye { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 38px; height: 34px; border: 0; border-radius: 8px;
+  background: transparent; color: var(--muted); font-size: 1.05rem; cursor: pointer; opacity: .6; }
+.pw-eye:hover, .pw-eye[aria-pressed="true"] { opacity: 1; background: var(--soft, transparent); }
+.pw-eye:focus-visible { outline: 2px solid var(--accent); }
+/* Kartendaten & Grenzen auf der Funktionen-Seite – Laenderliste zugeklappt */
+.feat-sec .cov-list { margin-top: 10px; }
+.feat-sec .cov-list summary { cursor: pointer; color: var(--accent); width: max-content; font-weight: 600; }
+.feat-sec .cov-list ul { margin-top: 8px; max-height: 320px; overflow-y: auto; }
+.feat-sec .cov-list li span { opacity: .8; }
+
+/* „Warum es das gibt“ auf der Info-Seite */
+.lg-info-h { font-size: 1.05rem; margin: 18px 0 6px; }
+.lg-info-sign { text-align: right; margin-top: 4px; }
+
+/* Mein Konto – „Meine Touren“ (nur Tourakel) */
+#kt-touren .kt-top { display: flex; gap: 10px; align-items: baseline; justify-content: space-between; flex-wrap: wrap; }
+#kt-touren .kt-quota { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 8px; font-size: .9rem; color: var(--muted); }
+#kt-touren .kt-quota[hidden] { display: none; }
+#kt-touren .kt-quota meter { width: 160px; }
+#kt-touren .kt-quota.warn, #kt-touren .kt-quota.bad { color: inherit; font-weight: 600; }
+#kt-touren .kt-liste { list-style: none; margin: 10px 0 0; padding: 0; }
+#kt-touren .kt-tour { border-top: 1px solid var(--line, rgba(127,127,127,.2)); padding: 10px 0; }
+#kt-touren .kt-head { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+#kt-touren .kt-head small, #kt-touren .kt-pkg, #kt-touren .kt-shared { color: var(--muted); }
+#kt-touren .kt-pkg, #kt-touren .kt-shared { font-size: .9rem; margin: 2px 0 6px; }
+/* Mein Konto – „Schnittstelle“ (nur Tourakel) */
+#kt-schluessel .kt-top { display: flex; gap: 10px; align-items: baseline; justify-content: space-between; flex-wrap: wrap; }
+#kt-schluessel .kt-liste { list-style: none; margin: 10px 0 0; padding: 0; }
+#kt-schluessel .kt-liste li { display: flex; gap: 4px 10px; align-items: center; flex-wrap: wrap; border-top: 1px solid var(--line, rgba(127,127,127,.2)); padding: 8px 0; }
+#kt-schluessel .kt-liste b { overflow-wrap: anywhere; }
+#kt-schluessel .kt-liste small { color: var(--muted); flex: 1 1 200px; }
+#kt-schluessel .ks-neu { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 10px 0; }
+#kt-schluessel .ks-neu[hidden] { display: none; }
+#kt-schluessel .ks-neu input { display: block; width: 100%; box-sizing: border-box; font: .9rem monospace; margin: 4px 0 8px; padding: 10px 12px;
+  color: inherit; background: transparent; border: 1px solid var(--line, rgba(127,127,127,.4)); border-radius: 10px; }
+/* Touren teilen – Eingang „Für dich geteilt“ */
+#kt-touren .kt-geteilt { border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; margin: 8px 0; }
+#kt-touren .kt-geteilt h5 { margin: 0 0 6px; }
+#kt-touren .kt-geteilt .kt-tour { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 4px 0; }
+#kt-touren .kt-tools { display: flex; gap: 6px; flex-wrap: wrap; }
+#kt-touren .kt-vers { margin-top: 6px; font-size: .9rem; display: grid; gap: 4px; }
+#kt-touren .kt-vers[hidden] { display: none; }   /* sonst schlaegt display:grid das hidden-Attribut */
+/* Mein Konto: Passwort/Mail eingeklappt, Meine Daten */
+.kt-who { margin: 0 0 6px; }
+.kt-fold { border-top: 1px solid var(--line, rgba(127,127,127,.2)); padding: 10px 0 0; margin-top: 10px; }
+.kt-fold > summary { cursor: pointer; font-weight: 600; list-style-position: inside; }
+.kt-fold[open] > summary { margin-bottom: 10px; }
+#kt-daten .kt-top { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+#kt-daten .kt-top a { text-decoration: none; }
+.kt-daten-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 6px 24px; }
+.kt-daten-grid h5 { margin: 6px 0; font-size: .95rem; }
+.kt-daten-grid dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 0; font-size: .92rem; }
+.kt-daten-grid dt { color: var(--muted); }
+.kt-daten-grid dd { margin: 0; overflow-wrap: anywhere; }
+table.kt-logins { width: 100%; border-collapse: collapse; font-size: .9rem; }
+table.kt-logins th { text-align: left; color: var(--muted); font-weight: 600; }
+table.kt-logins td, table.kt-logins th { padding: 3px 8px 3px 0; text-align: left; }
+table.kt-logins td { overflow-wrap: anywhere; }
+table.kt-logins td:first-child { white-space: nowrap; }
+table.kt-logins tr.bad td { color: var(--bad, #c0392b); }
+
+/* Unterseiten mit mehreren Karten untereinander (Konto, Admin …): Luft zwischen den Karten */
+.rel-wrap > .card + .card, .rel-wrap > section.card + section.card { margin-top: 14px; }
+/* Formular-Raster: Ueberschriften/Hinweise ohne eigene Raender, der Abstand kommt vom Raster */
+.lg-form h4, .lg-form > p { margin: 0; }
+
+/* Sicherheits-Hinweis in Anleitungen (Tourakel Navi-Installation) – gelb wie das QA-Banner, gut sichtbar */
+.sec-hint { margin: 10px 0 4px; padding: 10px 12px; border-radius: 10px; border-left: 4px solid #e0a100;
+  background: color-mix(in srgb, #ffcc33 18%, var(--card, #fff)); font-size: .92rem; line-height: 1.45; }
+.sec-hint ul { margin: 6px 0 0; padding-left: 1.2em; }
+.sec-hint li { margin: 3px 0; }
+/* Mein Konto: Kacheln verschieben/einklappen (wie das Dashboard der Hauptseite, Leiste auf der Oberkante) */
+.kt-cards { display: flex; flex-direction: column; gap: 14px; }
+.kt-item { position: relative; min-width: 0; }
+.kt-item:has(> .card[hidden]) { display: none; }   /* Kachel, die ihr Skript (noch) versteckt: keine leere Leiste */
+.kt-item > .card { position: relative; margin: 0; }
+.kt-dock { position: absolute; top: -11px; right: 16px; display: flex; gap: 2px; z-index: 3; opacity: 0; transition: opacity .15s;
+  background: var(--card); border: 1px solid var(--line); border-radius: 99px; padding: 0 4px; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+.kt-item:hover > .kt-dock, .kt-item > .kt-dock:focus-within { opacity: 1; }
+@media (hover: none) { .kt-dock { opacity: 1; } .kt-dock .grab { display: none; } }   /* Touch: ↑/↓ statt Ziehen */
+.kt-dock button { font: inherit; font-size: .82rem; line-height: 1; padding: 4px 6px; border: 0; border-radius: 6px; background: transparent;
+  color: var(--muted); cursor: pointer; }
+.kt-dock button:hover { background: var(--chip); color: var(--ink); }
+.kt-dock .grab { cursor: grab; }
+.kt-item.collapsed > .card { max-height: 50px; overflow: hidden; cursor: pointer; }
+.kt-item.collapsed > .card::after { content: attr(data-title); position: absolute; left: 24px; top: 14px; font-weight: 600; }
+.kt-item.collapsed > .card > * { visibility: hidden; }
+.kt-item.dragging { opacity: .35; }
+/* Admin-Dashboard: zwei Spalten (cards.js setzt .two ab 901 px), Kacheln halb oder ganz breit */
+.kt-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.kt-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.kt-cards.dragmode .kt-col { min-height: 60px; }
+.kt-cards.dragmode .kt-col:empty { border: 2px dashed var(--line); border-radius: 18px; }
+.kt-cards:not(.two) .kt-dock [data-act="wide"], .kt-cards:not(.two) .kt-dock [data-act="col"],
+.kt-item.wide .kt-dock [data-act="col"] { display: none; }
+.adm-cards .kt-item { container-type: inline-size; }
+@container (max-width: 760px) { .adm-cards .act-grid { grid-template-columns: minmax(0, 1fr); } }
+.kt-reset { margin-top: 14px; text-align: center; }
+.kt-reset .linkish, #nl-form .linkish, #nl-log .linkish { font: inherit; background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; }
+
+/* Häufige Fragen: Inhaltsverzeichnis + eine Karte je Thema, Inhalt aus Markdown */
+.faq .card + .card { margin-top: 14px; }
+.faq-toc h2 { font-size: 1.08rem; margin: 0 0 8px; }
+.faq-toc ul { margin: 0; padding-left: 18px; line-height: 1.55; }
+.faq-toc > ul > li { margin: 0 0 6px; }
+.faq-toc > ul > li > a { font-weight: 600; }
+.faq-toc ul ul { font-size: .92rem; }
+.faq-sec h2 { font-size: 1.12rem; margin: 0 0 10px; scroll-margin-top: 12px; }
+.faq-sec h3 { font-size: 1rem; margin: 18px 0 6px; scroll-margin-top: 12px; }
+.faq-sec h2 + h3 { margin-top: 6px; }
+.faq-sec p, .faq-sec li { line-height: 1.5; }
+.faq-sec ul, .faq-sec ol { padding-left: 20px; }
+.faq-sec table { border-collapse: collapse; width: 100%; font-size: .92rem; margin: 6px 0 10px; display: block; overflow-x: auto; }
+.faq-sec th, .faq-sec td { text-align: left; padding: 4px 10px 4px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.faq-sec th { color: var(--muted); font-weight: 600; }
+/* Mein Konto – Benachrichtigungen */
+.kt-switch { display: flex; gap: 8px; align-items: flex-start; margin: 8px 0; cursor: pointer; }
+.kt-switch input { margin-top: 3px; }
+.kt-ask { background: color-mix(in srgb, var(--accent, #2f6fdf) 12%, transparent); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
+.kt-ask p { margin: 0 0 8px; }
+.kt-ask-on { outline: 2px solid color-mix(in srgb, var(--accent, #2f6fdf) 55%, transparent); }
+#nl-log { list-style: none; padding: 0; margin: 6px 0 0; font-size: .9rem; }
+/* Newsletter-Editor */
+.rel-wrap:has(.nl-grid) { max-width: 1480px; }
+.nl-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 712px); gap: 14px; align-items: start; }
+@media (max-width: 1150px) { .nl-grid { grid-template-columns: minmax(0, 1fr); } }
+.nl-prev .kt-top { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.nl-breite { display: flex; gap: 6px; margin-left: auto; }
+.nl-breite [aria-pressed="true"] { background: var(--accent); color: var(--accent-ink, #fff); }
+@media (max-width: 600px) { .nl-breite { display: none; } }
+.nl-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+.nl-edit textarea { width: 100%; min-height: 60vh; box-sizing: border-box; font: 14px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.nl-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.nl-preview { border-radius: 10px; overflow: hidden; margin-top: 10px; background: #f3f4f6; color: #1f2933; max-height: 75vh; overflow-y: auto; }
+.nl-mail, .nl-mail * { box-sizing: content-box; }   /* wie im Mailprogramm: 620 px Text + Rand */
+.nl-handy .nl-mail { width: 375px; max-width: 100%; margin: 0 auto; }
+.nv-text { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: .92rem; margin: 10px 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; }
+.nl-subj { padding: 8px 14px; background: #e5e7eb; font-size: .9rem; }
+.nl-subj small { color: #6b7280; margin-right: 6px; }
+
+/* Rueckmeldung – Anhaenge */
+.fb-files .hint { font-size: .82rem; }
+.fb-files input[type=file] { font: inherit; color: var(--ink); }
+.fb-paste { margin: 4px 0 0; }
+.fb-att { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
+.fb-att li { display: flex; gap: 10px; align-items: center; font-size: .9rem; color: var(--ink); overflow-wrap: anywhere; }
+.fb-att img { width: 56px; height: 42px; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); }
+.fb-att button { margin-left: auto; flex: none; }
+#fb-list .fb-files { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+#fb-list .fb-files img { max-width: 160px; max-height: 110px; border-radius: 6px; border: 1px solid var(--line); display: block; }
+#fb-list .fb-files a { font-size: .9rem; }
+/* Anmeldung und Formulare auf Tourakel: gleicher Grundton wie die oeffentlichen Seiten (hauptseite.css) */
+:root[data-theme-auto][data-theme="light"] { --bg: #ebe6de; }
+/* Anleitung zur Schnittstelle: lange Zeilen scrollen im Kasten, nicht die Seite */
+.ks-code { overflow-x: auto; padding: 10px 12px; border: 1px solid var(--line, rgba(127,127,127,.2)); border-radius: 10px; font-size: .85rem; }
+.ks-video { display: block; width: 100%; height: auto; border-radius: 10px; background: #0b1110; }
+.ks-prompt { white-space: pre-wrap; overflow-wrap: anywhere; }

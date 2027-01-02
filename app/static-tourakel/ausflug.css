@@ -1,0 +1,57 @@
+/* Ausflug (/ausflug, 1.4.0) – Farben aus tourakel.css */
+.rel-wrap:has(.au-map) { max-width: 1180px; }
+.au-grid { display: grid; gap: 14px; margin-bottom: 14px; }
+.au-grid > div { min-width: 0; }
+.au-grid .card { margin: 0 0 12px; }
+.au-map { height: min(60vh, 560px); border-radius: 16px; z-index: 0; background: var(--card); }
+@media (max-width: 899px) {   /* Handy: Punkte, Karte, Ergebnis, Speichern */
+  .au-links { display: contents; }
+  .au-grid { gap: 12px; }
+  .au-grid .card { margin: 0; min-width: 0; }
+  .au-links > :first-child { order: -2; }
+  .au-rechts { order: -1; }
+}
+@media (min-width: 900px) {
+  .au-grid { grid-template-columns: 400px 1fr; }
+  .au-map { height: calc(100vh - 90px); max-height: 760px; }
+  .au-rechts { position: sticky; top: 20px; align-self: start; }
+}
+.au-btn { font: inherit; font-weight: 700; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 99px; padding: 9px 18px; cursor: pointer; }
+.au-btn:disabled { opacity: .5; cursor: default; }
+.au-orte { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+.au-orte .hint { margin: 0; }
+.au-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.au-chips .chipf, .au-orte .chipf { font: inherit; font-size: .9rem; border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 99px; padding: 8px 13px; cursor: pointer; }
+.au-chips .chipf[aria-pressed="true"], .au-orte .chipf[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 22%, transparent); border-color: var(--accent); font-weight: 600; }
+.au-f { display: grid; gap: 4px; font-size: .86rem; color: var(--muted); margin: 0 0 10px; }
+.au-f[hidden] { display: none; }
+.au-f input, .au-f select { font: inherit; font-size: 1rem; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; min-width: 0; width: 100%; box-sizing: border-box; }
+.au-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0; }
+.au-f .au-row { flex-wrap: nowrap; }
+.au-treffer, .au-liste, .au-punkte { list-style: none; margin: 0; padding: 0; }
+.au-treffer { margin: 0 0 10px; }
+.au-treffer button, .au-auf { display: grid; gap: 2px; flex: 1; width: 100%; min-width: 0; text-align: left; font: inherit; color: var(--ink); background: none; border: 0; padding: 9px 4px; cursor: pointer; }
+.au-treffer button:hover, .au-auf:hover { background: var(--soft); }
+.au-treffer li + li, .au-liste li + li, .au-punkte li + li { border-top: 1px solid var(--line); }
+.au-auf small { color: var(--muted); }
+.au-liste li, .au-punkte li { display: flex; align-items: center; gap: 6px; }
+.au-punkte { counter-reset: p; margin-bottom: 10px; }
+.au-punkte li { counter-increment: p; padding: 6px 0; }
+.au-punkte li::before { content: counter(p) "."; color: var(--muted); }
+.au-punkte li span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.au-chk { display: flex; gap: 8px; align-items: center; }
+.au-sum { font-weight: 700; font-size: 1.08rem; margin: 0 0 8px; }
+.au-svg { display: block; width: 100%; height: 110px; }
+.au-ach { display: flex; justify-content: space-between; margin: 2px 0 8px; }
+.au-hinweise { margin: 8px 0 0; padding-left: 18px; }
+.au-hinweise:empty { display: none; }
+.au-pin { width: 24px; height: 24px; line-height: 24px; text-align: center; border-radius: 50%; border: 2px solid #fff; background: #1c6dd0; color: #fff; font-weight: 700; font-size: 12px; box-shadow: 0 1px 4px rgb(0 0 0 / .5); }
+.au-pin.start { background: #2b8a3e; }
+.au-pin.ziel { background: #c92a2a; }
+.au-ort { width: 26px; height: 26px; line-height: 26px; text-align: center; font-size: 15px; border-radius: 50%; background: #fff; color: #222; border: 1px solid rgb(0 0 0 / .35); box-shadow: 0 1px 3px rgb(0 0 0 / .35); }
+/* leaflet.css lädt nach tourakel.css: Popup-Farben hier noch einmal (wie wellness-seite.css) */
+.au-map .leaflet-popup-content-wrapper, .au-map .leaflet-popup-tip { background: var(--card); color: var(--ink); }
+.au-map .leaflet-popup-content { font: inherit; font-size: .88rem; margin: 10px 12px; }
+.au-map .leaflet-popup-content a:not(.dc-btn) { color: var(--accent); }
+.au-map .leaflet-popup-content a.dc-btn { color: var(--ink); }
+.au-map .leaflet-popup-content a.dc-btn.primary { color: var(--accent-ink); }
